@@ -194,10 +194,14 @@ class Solve {
         const wanted = U_CORNER_ORDER.indexOf(above)
         this.spinTop(wanted - position)
 
-        let inserts = 0
-        while (!this.slotSolved(CORNER_SLOTS[target]) && inserts++ < 6) {
-          this.apply(translate("R U R' U'", frame))
-        }
+        const inserts = ["R U R'", "F' U' F", "R U2 R' U' R U R'"]
+        const insert = inserts.find((algorithm) => {
+          const result = this.preview(translate(algorithm, frame))
+          return CORNER_SLOTS[target].facelets.every(
+            (f, i) => result[f] === this.colour(CORNER_SLOTS[target].faces[i]),
+          )
+        })
+        if (insert) this.apply(translate(insert, frame))
       }
     }
   }
@@ -314,10 +318,12 @@ class Solve {
     const up = this.colour('U')
     let guard = 0
     while (this.topCornersOriented() < 4 && guard++ < 20) {
-      let spins = 0
-      while (this.cube[8] === up && spins++ < 4) this.apply('U')
-      let twists = 0
-      while (this.cube[8] !== up && twists++ < 6) this.apply(CORNER_TWIST)
+      const unsolved = CORNER_SLOTS.slice(0, 4).findIndex((slot) => this.cube[slot.facelets[0]] !== up)
+      this.spinTop(-U_CORNER_ORDER.indexOf(unsolved))
+
+      const upFace = CORNER_SLOTS[0].faces[CORNER_SLOTS[0].facelets.findIndex((f) => this.cube[f] === up)]
+      if (upFace === 'R') this.apply(`${CORNER_TWIST} ${CORNER_TWIST}`)
+      else if (upFace === 'F') this.apply(`${CORNER_TWIST} ${CORNER_TWIST} ${CORNER_TWIST} ${CORNER_TWIST}`)
     }
   }
 

@@ -19,6 +19,7 @@ export function parseMove(token: string): Move {
 }
 
 export function formatMove(face: Face, quarters: number): string {
+  if (quarters === 2) return `${face}2`
   if (quarters === 3) return `${face}'`
   return face
 }

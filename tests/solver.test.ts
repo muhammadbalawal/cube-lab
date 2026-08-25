@@ -27,7 +27,7 @@ describe('solver', () => {
     expect(failures).toBe(0)
   })
 
-  it.skip('replays its own move list back to a solved cube', () => {
+  it('replays its own move list back to a solved cube', () => {
     const random = seeded(11)
     for (let i = 0; i < 50; i++) {
       const cube = scramble(solvedCube(), randomScramble(25, random))
