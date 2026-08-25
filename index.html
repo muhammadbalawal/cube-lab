@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>cube-lab</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>cube-lab</h1>
+        <p>Rubik's cube simulator with a layer-by-layer solver</p>
+      </header>
+
+      <main>
+        <section class="stage">
+          <div class="scene"><div class="cube" id="cube"></div></div>
+          <div class="net" id="net"></div>
+        </section>
+
+        <aside class="panel">
+          <div class="controls">
+            <button id="scramble">Scramble</button>
+            <button id="solve" class="primary">Solve</button>
+            <button id="reset">Reset</button>
+          </div>
+
+          <dl class="stats">
+            <div><dt>Status</dt><dd id="status" class="ok">Solved</dd></div>
+            <div><dt>Moves</dt><dd id="moves">0</dd></div>
+            <div><dt>Solve time</dt><dd id="time">&mdash;</dd></div>
+          </dl>
+
+          <h2>Solution</h2>
+          <pre id="solution" class="solution">&mdash;</pre>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
